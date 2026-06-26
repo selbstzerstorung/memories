@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши Воспоминания</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --alice:        #F0F8FF;
+    --powder:       #B0E0E6;
+    --powder-light: #D5F0F3;
+    --pink:         #FF6FA3;
+    --pink-deep:    #E8407A;
+    --pink-light:   #FFB3CC;
+    --pink-mist:    #FFF0F5;
+    --pink-glow:    rgba(255,111,163,.22);
+    --text:         #1a2d3e;
+    --text-mid:     #3d5a72;
+    --text-soft:    #7ba3bb;
+    --text-accent:  #c23d6e;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+    font-family: 'Lora', Georgia, serif;
+    color: var(--text);
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 68% 58% at 12% 14%, #d4f1fc 0%, transparent 60%),
+        radial-gradient(ellipse 62% 52% at 88% 82%, #fde4f1 0%, transparent 55%),
+        radial-gradient(ellipse 50% 48% at 52% 44%, #ecf6ff 0%, transparent 62%),
+        linear-gradient(158deg, #f2faff 0%, #e6f4ff 42%, #fff4f9 100%);
+    background-attachment: fixed;
+}
+
+/* ════ SPLASH ════ */
+.splash-screen {
+    position:relative; height:100vh; min-height:520px;
+    background:transparent; z-index:5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+}
+.splash-title {
+    font-family:'Playfair Display',serif; font-size:clamp(2rem,6vw,3.5rem);
+    font-style:italic; color:var(--text); margin-bottom:2.5rem;
+    z-index:10; text-align:center; padding:0 1rem; position:relative;
+}
+.sanrio-confetti {
+    position:absolute; width:clamp(70px,15vw,110px); height:auto;
+    pointer-events:none; z-index:5;
+    animation:fly-out 4.5s cubic-bezier(.25,1,.5,1) forwards;
+}
+@keyframes fly-out {
+    0%   { transform:translate(0,0) rotate(0deg) scale(.3); opacity:0; }
+    10%  { opacity:1; } 80% { opacity:1; }
+    100% { transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.1); opacity:0; }
+}
+
+/* ════ HERO ════ */
+.hero {
+    position:relative; height:100vh; min-height:520px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden; background:transparent;
+}
+.ring { position:absolute; border-radius:50%; pointer-events:none; z-index:0; }
+.ring-1 { width:520px;height:520px; border:1.5px solid rgba(176,224,230,.42); top:-160px;left:-130px; animation:spin-slow 30s linear infinite; }
+.ring-2 { width:360px;height:360px; border:1px solid rgba(255,111,163,.18); bottom:-100px;right:-80px; animation:spin-slow 22s linear infinite reverse; }
+.ring-3 { width:200px;height:200px; border:1px solid rgba(176,224,230,.28); top:55%;left:72%; animation:spin-slow 18s linear infinite; }
+@keyframes spin-slow { to { transform:rotate(360deg); } }
+.blob { position:absolute; border-radius:50%; filter:blur(72px); pointer-events:none; z-index:0; }
+.blob-1 { width:440px;height:440px; background:var(--powder); opacity:.2; top:-140px;left:-90px; animation:pulse 12s ease-in-out infinite; }
+.blob-2 { width:360px;height:360px; background:var(--pink-light); opacity:.16; bottom:-80px;right:-60px; animation:pulse 15s ease-in-out infinite reverse; }
+.blob-3 { width:260px;height:260px; background:#c8e4f8; opacity:.26; top:38%;left:60%; animation:pulse 10s ease-in-out infinite 3s; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+.hero-inner { position:relative; z-index:2; text-align:center; padding:0 2rem; will-change:transform,opacity; }
+.hero-eyebrow { font-family:'Lora',serif; font-size:.82rem; font-style:italic; color:var(--text-accent); letter-spacing:.3em; text-transform:uppercase; margin-bottom:1.6rem; opacity:.85; }
+.hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,8vw,5.2rem); font-weight:500; font-style:italic; line-height:1.15; color:var(--text); }
+.hero-title span { display:block; color:var(--pink-deep); font-weight:400; }
+.hero-rule { display:flex; align-items:center; justify-content:center; gap:1.2rem; margin:2.2rem auto; }
+.hero-rule-line { width:72px; height:1px; background:linear-gradient(90deg,transparent,var(--pink-light),transparent); }
+.hero-rule-gem { width:7px;height:7px; border-radius:50%; background:var(--pink); box-shadow:0 0 12px var(--pink-glow); }
+.hero-sub { font-size:1rem; font-style:italic; color:var(--text-mid); line-height:1.9; max-width:360px; margin:0 auto; }
+.scroll-nudge { position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; gap:.5rem; cursor:pointer; color:var(--text-soft); }
+.scroll-nudge-label { font-size:.72rem; font-style:italic; letter-spacing:.18em; animation:fade-pulse 2.5s ease-in-out infinite; }
+.scroll-nudge-line { width:1px;height:44px; background:linear-gradient(to bottom,rgba(123,163,187,.5),var(--pink)); animation:grow-line 2.5s ease-in-out infinite; transform-origin:top; }
+@keyframes fade-pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+@keyframes grow-line  { 0%,100%{transform:scaleY(.6);opacity:.6} 50%{transform:scaleY(1);opacity:1} }
+
+/* ════ DATE SECTION ════ */
+.date-section {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:3rem 2rem;
+    background:rgba(242,250,255,.78);
+    position:relative; overflow:hidden;
+}
+.date-flex {
+    display:flex; flex-direction:row; align-items:center; justify-content:center;
+    gap:3.5rem;
+    width:100%; max-width:1150px;
+}
+
+/* ── Левая колонка (коллаж) ── */
+.r-col {
+    flex-shrink:0;
+    width:0;
+    /* ФИКС: overflow:visible чтобы тени не обрезались */
+    overflow:visible;
+    transition:width .78s cubic-bezier(.16,1,.3,1);
+}
+.r-col.open { width:660px; }
+.r-col-inner {
+    width:660px;
+    opacity:0;
+    transform:translateX(-38px);
+    will-change:transform,opacity;
+    transition: opacity .55s ease .22s, transform .70s cubic-bezier(.16,1,.3,1) .08s;
+    /* ФИКС: overflow:visible для теней */
+    overflow:visible;
+}
+.r-col.open .r-col-inner { opacity:1; transform:translateX(0); }
+
+/* ── Правая колонка (дата) ── */
+.date-card-col { flex-shrink:0; }
+.date-card {
+    width:420px;
+    background:rgba(255,255,255,.9); border:1px solid var(--powder-light);
+    border-radius:28px; padding:2.8rem 2.4rem;
+    box-shadow:0 4px 32px rgba(176,224,230,.28),0 1px 8px rgba(255,111,163,.08),inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(12px); text-align:center; position:relative;
+}
+.date-card::before {
+    content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:60px; height:3px; border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,var(--pink-light),var(--pink),var(--pink-light));
+}
+.date-card-title { font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic; font-weight:500; color:var(--text); margin-bottom:.45rem; line-height:1.3; }
+.date-card-sub { font-size:.88rem; font-style:italic; color:var(--text-soft); margin-bottom:2rem; line-height:1.6; }
+input[type="date"] {
+    display:block; width:100%; padding:1rem 1.4rem;
+    font-family:'Lora',serif; font-size:1.05rem; color:var(--text);
+    background:rgba(240,248,255,.8); border:1.5px solid var(--powder); border-radius:14px;
+    outline:none; cursor:pointer; text-align:center;
+    transition:border-color .3s,box-shadow .3s,background .3s;
+    margin-bottom:1.2rem; -webkit-appearance:none;
+}
+input[type="date"]:hover { background:#fff; border-color:var(--pink-light); }
+input[type="date"]:focus { background:#fff; border-color:var(--pink); box-shadow:0 0 0 4px rgba(255,111,163,.15); }
+.find-btn {
+    width:100%; padding:1.1rem 1.5rem;
+    font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic; color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    border:none; border-radius:14px; cursor:pointer; letter-spacing:.03em;
+    transition:transform .35s,box-shadow .35s;
+    box-shadow:0 5px 22px rgba(255,111,163,.38),0 1px 6px rgba(232,64,122,.15);
+}
+.find-btn:hover  { transform:translateY(-3px); box-shadow:0 12px 36px rgba(255,111,163,.48); }
+.find-btn:active { transform:translateY(0); }
+
+/* ════ ПОЛЯРОИД — коллаж ════ */
+/*
+ * ФИКС: padding вокруг stage даёт место теням при hover.
+ * Карточки позиционируются от центра, поэтому stage — просто
+ * "точка отсчёта", а тень улетает в padding — и не обрезается.
+ */
+.p-stage {
+    position: relative;
+    /* Размер самой сцены + отступ для теней со всех сторон */
+    width:  100%;
+    height: 700px;
+    /* КЛЮЧЕВОЙ ФИКС: разрешаем выход за пределы */
+    overflow: visible;
+    /* Центрируем "якорь" — карточки позиционируются от середины */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Карточка Polaroid */
+.p-card {
+    position: absolute;
+    width: 222px;
+    background: #fff;
+    padding: 11px 11px 68px;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 3px 14px rgba(0,0,0,.14), 0 1px 5px rgba(0,0,0,.07);
+    will-change: transform, box-shadow;
+    transition: transform .36s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease;
+    user-select: none;
+    isolation: isolate;
+}
+.p-card:hover {
+    /* Тень теперь свободна — overflow:visible на всех родителях */
+    box-shadow: 0 20px 52px rgba(0,0,0,.22), 0 4px 16px rgba(255,111,163,.18);
+}
+.p-card.is-nearest {
+    box-shadow: 0 3px 14px rgba(0,0,0,.14), 0 0 0 2px var(--pink-light);
+}
+.p-card.is-nearest:hover {
+    box-shadow: 0 20px 52px rgba(0,0,0,.22), 0 0 0 2.5px var(--pink), 0 4px 16px rgba(255,111,163,.2);
+}
+
+/* Фото внутри поляроида — всегда одинаковый квадрат, пропорции не важны */
+.p-photo {
+    display: block;
+    width:  200px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--powder-light);
+    border-radius: 1px;
+}
+.p-meta {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 54px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 4px 6px;
+}
+.p-meta-date { font-family:'Playfair Display',serif; font-style:italic; font-size:.64rem; color:#333; text-align:center; line-height:1.3; }
+.p-meta-days { font-size:.56rem; font-style:italic; color:var(--text-soft); text-align:center; }
+.p-nearest-badge {
+    position:absolute; top:6px; right:6px;
+    background:var(--pink); color:#fff;
+    font-size:.48rem; font-family:'Lora',serif; font-style:italic;
+    padding:2px 5px; border-radius:20px; letter-spacing:.04em;
+    pointer-events:none;
+}
+
+.p-hint {
+    text-align:center; font-size:.78rem; font-style:italic;
+    color:var(--text-soft); padding:.6rem 1rem .2rem;
+    border-top:1px solid rgba(176,224,230,.5); letter-spacing:.04em;
+}
+
+/* ════ ПОЛЯРОИД — детальный вид ════ */
+.p-detail {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start; /* кнопка прижата влево, поляроид ниже */
+}
+.p-detail.visible {
+    display: flex;
+}
+.p-back {
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-family:'Lora',serif; font-size:.8rem; font-style:italic;
+    color:var(--text-soft); background:none; border:none; cursor:pointer;
+    padding:0; margin-bottom:.85rem; transition:color .2s;
+}
+.p-back:hover { color:var(--pink); }
+.p-back::before { content:'←'; font-style:normal; }
+/*
+ * Детальный вид.
+ * .p-big — inline-block чтобы ширина подстраивалась под фото,
+ * а не наоборот. JS после загрузки выставляет точный width.
+ */
+.p-big {
+    display: inline-block;
+    max-width: 100%;
+    background: white;
+    border-radius: 4px;
+    padding: 11px;
+    position: relative;
+    box-shadow: 0 10px 50px rgba(0,0,0,.18), 0 2px 12px rgba(0,0,0,.08);
+    margin: 0 auto;
+}
+/*
+ * Фото — никакого object-fit, просто img с width/height выставленными JS.
+ * Браузер рендерит его точно в своих пропорциях, без letterbox.
+ */
+.p-big-photo {
+    display: block;
+    border-radius: 2px;
+    background: var(--powder-light);
+    /* JS выставит width и height после загрузки */
+}
+/* Белая зона с датой под фото */
+.p-big-bottom {
+    padding: 10px 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.p-big-date { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:var(--text); text-align:center; }
+.p-big-desc {
+    font-size:.78rem; font-style:italic; color:var(--text-mid);
+    text-align:center; line-height:1.55;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.p-detail-meta {
+    display:flex; align-items:center; justify-content:center;
+    gap:.55rem; margin-top:.8rem;
+    font-size:.78rem; font-style:italic; color:var(--text-soft);
+}
+.p-detail-dot { width:7px;height:7px; border-radius:50%; background:var(--pink); box-shadow:0 0 7px var(--pink-glow); flex-shrink:0; }
+
+/* ════ MUSIC ════ */
+.music-btn {
+    position:fixed; bottom:2rem; right:2rem; z-index:100;
+    width:52px; height:52px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.7); background:rgba(255,255,255,.72);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 4px 24px rgba(255,111,163,.22),0 1px 6px rgba(176,224,230,.18),inset 0 1px 0 rgba(255,255,255,.9);
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:transform .3s,box-shadow .3s; outline:none;
+}
+.music-btn:hover { transform:scale(1.1); }
+.music-icon {
+    position:relative; width:26px; height:26px; border-radius:50%;
+    background:conic-gradient(from 0deg,var(--pink-deep) 0deg 60deg,var(--powder) 60deg 120deg,var(--pink) 120deg 180deg,#c8e4f8 180deg 240deg,var(--pink-light) 240deg 300deg,var(--powder) 300deg 360deg);
+}
+.music-icon::after { content:''; position:absolute; inset:8px; border-radius:50%; background:rgba(255,255,255,.88); }
+.music-btn.playing .music-icon { animation:spin-vinyl 3s linear infinite; }
+@keyframes spin-vinyl { to { transform:rotate(360deg); } }
+.music-btn.playing::after { content:''; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--pink-light); animation:ripple-ring 2s ease-out infinite; }
+@keyframes ripple-ring { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(1.5);opacity:0} }
+
+/* ════ RESPONSIVE ════ */
+@media (max-width:900px) {
+    .date-flex     { flex-direction:column; align-items:center; gap:1.8rem; }
+    .date-card-col { order:1; width:100%; }
+    .date-card     { width:100%; max-width:480px; margin:0 auto; }
+    .r-col         { order:2; width:100% !important; max-width:660px; overflow:visible !important; }
+    .r-col:not(.open) { display:none; }
+    .r-col-inner   { width:100%; overflow:visible; }
+    .p-stage       { height:380px; }
+    .p-card        { width:122px; padding:6px 6px 44px; }
+    .p-photo       { width:110px; height:110px; }
+    .p-card.ratio-portrait  .p-photo { height: 147px; }
+    .p-card.ratio-square    .p-photo { height: 110px; }
+    .p-card.ratio-landscape .p-photo { height:  73px; }
+    .p-meta        { height:44px; }
+}
+
+@media (max-width:560px) {
+    .date-card { padding:2rem 1.4rem; border-radius:22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splashScreen" class="splash-screen">
+    <div id="splashInner" style="text-align:center;z-index:10;position:relative;will-change:transform,opacity;">
+        <h1 class="splash-title">Готова окунуться<br>в воспоминания?</h1>
+        <div class="scroll-nudge" style="position:relative;transform:none;left:0;bottom:auto;margin:0 auto;"
+             onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">
+            <span class="scroll-nudge-label">листай вниз</span>
+            <div class="scroll-nudge-line"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop preload="none" src="music.mp3"></audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Музыка">
+    <div class="music-icon"></div>
+</button>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div>
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <div class="hero-inner" id="heroInner">
+        <p class="hero-eyebrow">только для тебя</p>
+        <h1 class="hero-title">Наши<br><span>Воспоминания</span></h1>
+        <div class="hero-rule">
+            <div class="hero-rule-line"></div>
+            <div class="hero-rule-gem"></div>
+            <div class="hero-rule-line"></div>
+        </div>
+        <p class="hero-sub">каждый день с тобой —<br>это воспоминания, которые<br>я храню в сердце</p>
+    </div>
+    <div class="scroll-nudge" onclick="document.getElementById('dateSection').scrollIntoView({behavior:'smooth'})">
+        <span class="scroll-nudge-label">выбрать дату</span>
+        <div class="scroll-nudge-line"></div>
+    </div>
+</section>
+
+<!-- DATE SECTION -->
+<section class="date-section" id="dateSection">
+    <div class="date-flex">
+
+        <!-- Коллаж поляроидов -->
+        <div class="r-col" id="rCol">
+            <div class="r-col-inner">
+                <div class="p-stage"  id="pStage"></div>
+                <p   class="p-hint"   id="pHint"  style="display:none"></p>
+                <div class="p-detail" id="pDetail"></div>
+            </div>
+        </div>
+
+        <!-- Выбор даты -->
+        <div class="date-card-col">
+            <div class="date-card">
+                <h2 class="date-card-title">Выбери дату</h2>
+                <p class="date-card-sub">
+                    введи любой день — покажем<br>
+                    5 ближайших воспоминаний
+                </p>
+                <input type="date" id="searchDate"/>
+                <button class="find-btn" onclick="findPhotos()">
+                    Найти воспоминания →
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+/* ── Конфетти Sanrio ── */
+const sanrioImages = ['popa.png','melody.png','cinnamaroll.png'];
+function spawnConfetti() {
+    const s = document.getElementById('splashScreen');
+    if (!s) return;
+    const img = document.createElement('img');
+    img.src = sanrioImages[Math.floor(Math.random()*sanrioImages.length)];
+    img.className = 'sanrio-confetti';
+    const edge = Math.floor(Math.random()*3);
+    let sx,sy,dx,dy;
+    if (edge===0)      { sx=-120; sy=Math.random()*innerHeight; dx=300+Math.random()*innerWidth; dy=(Math.random()-.5)*800; }
+    else if (edge===1) { sx=innerWidth+120; sy=Math.random()*innerHeight; dx=-300-Math.random()*innerWidth; dy=(Math.random()-.5)*800; }
+    else               { sx=Math.random()*innerWidth; sy=innerHeight+120; dx=(Math.random()-.5)*800; dy=-400-Math.random()*innerHeight; }
+    img.style.left=sx+'px'; img.style.top=sy+'px';
+    img.style.setProperty('--dx',dx+'px');
+    img.style.setProperty('--dy',dy+'px');
+    img.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    s.appendChild(img);
+    setTimeout(()=>img.remove(),4500);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+    for(let i=0;i<12;i++) setTimeout(spawnConfetti,i*150);
+    setInterval(spawnConfetti,600);
+});
+
+/* ── Parallax ── */
+const splashInner=document.getElementById('splashInner');
+const heroEl=document.getElementById('hero');
+const heroInner=document.getElementById('heroInner');
+let ticking=false;
+const easeOut=t=>1-Math.pow(1-t,2.4);
+window.addEventListener('scroll',()=>{
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(()=>{
+        const sy=window.scrollY;
+        if(splashInner){ const h=document.getElementById('splashScreen').offsetHeight; const p=Math.min(sy/(h*.6),1); splashInner.style.opacity=(1-easeOut(p)).toFixed(4); splashInner.style.transform=`translateY(${sy*.27}px)`; }
+        if(heroEl&&heroInner){ const rel=Math.max(0,sy-heroEl.offsetTop); const p=Math.min(rel/(heroEl.offsetHeight*.55),1); heroInner.style.opacity=(1-easeOut(p)).toFixed(4); heroInner.style.transform=`translateY(${rel*.27}px)`; }
+        ticking=false;
+    });
+},{passive:true});
+
+/* ── Музыка ── */
+const audio=document.getElementById('bgMusic');
+const musicBtn=document.getElementById('musicBtn');
+function toggleMusic(){ if(audio.paused){ audio.play().then(()=>musicBtn.classList.add('playing')).catch(()=>{}); } else { audio.pause(); musicBtn.classList.remove('playing'); } }
+audio.volume=0;
+audio.addEventListener('play',()=>{ let v=audio.volume; const f=setInterval(()=>{ v=Math.min(v+.02,.35); audio.volume=v; if(v>=.35)clearInterval(f); },80); });
+let musicStarted=false;
+document.body.addEventListener('click',e=>{ if(!musicStarted){ musicStarted=true; if(audio.paused&&!e.target.closest('#musicBtn'))toggleMusic(); } },{once:true});
+
+/* ── База фотографий ── */
+const PHOTOS = [
+    { date:'2026-06-13', src:'https://i.imgur.com/1BqSl7m.jpg', desc:'День когда ты смогла превратить хобби в заработок а я был рядом с тобой что делало меня счастливее.' },
+    { date:'2025-06-28', src:'https://i.imgur.com/Y2VE3RO.jpg', desc:'28 июня 2025 года, день когда считай всё и началось.. ты была прекрасна' },
+    { date:'2025-09-04', src:'https://i.imgur.com/fTypIvj.jpg', desc:'Лето, нагорный парк и ты рядом, а больше ничего не нужно.' },
+    { date:'2026-05-06', src:'https://i.imgur.com/xN8DTeM.jpg', desc:'Каждый раз как я смотрю на эту фотографию я влюбляюсь в тебя всё больше и больше' },
+    { date:'2025-12-31', src:'https://i.imgur.com/Mi3DZft.jpg', desc:'Ты моя самая красивая.. Помню как ты выглядела в тот день' },
+    { date:'2026-05-06', src:'https://i.imgur.com/zHzLJ4Q.jpg', desc:'ТЫ ТАКАЯ МИЛАЯ ТУТ ХИХИХИ' },
+    { date:'2025-08-21', src:'https://i.imgur.com/a9UudfB.jpg', desc:'Но комент' },
+    { date:'2025-10-21', src:'https://i.imgur.com/Lk4dUby.jpg', desc:'Моя одна из любимых совместных фоток' },
+    { date:'2026-04-25', src:'https://i.imgur.com/8p1x5fw.jpg', desc:'Моя анимешка' },
+    { date:'2025-12-31', src:'https://i.imgur.com/eF8xjIT.jpg', desc:'Тёплый новогодний вечер.. один из самых романтичных моментов из нашей жизни' },
+    { date:'2026-01-07', src:'https://i.imgur.com/kV6HtE0.jpg', desc:'Набухашкались вместе' },
+    { date:'2026-01-03', src:'https://i.imgur.com/ugQGUPx.jpg', desc:'Ты не любишь как и я холодно, но вместе можно потерпеть' },
+    { date:'2026-01-03', src:'https://i.imgur.com/6chLqXb.jpg', desc:'Было холодно, но рядом с тобой это не имеет значения' },
+    { date:'2026-04-05', src:'https://i.imgur.com/1ucA2a5.jpg', desc:'Наш первый косплей фестиваль вместе' },
+    { date:'2025-11-30', src:'https://i.imgur.com/7dtM1iO.jpg', desc:'Помню как мы гуляли (очень красивые)' },
+    { date:'2025-11-30', src:'https://i.imgur.com/0vnc7l3.jpg', desc:':* :3' },
+    { date:'2026-03-12', src:'https://i.imgur.com/Lu2iqXM.jpg', desc:'Сигма брутал' },
+    { date:'2026-02-14', src:'https://i.imgur.com/BGUA5lx.jpg', desc:'Наш первый день влюбленных ^_^' },
+    { date:'2026-01-25', src:'https://i.imgur.com/WnegFEF.jpg', desc:'Наш первый концерт' },
+    { date:'2025-11-01', src:'https://i.imgur.com/gurjfJF.jpg', desc:'Ты пиздц бейба' },
+    { date:'2025-09-14', src:'https://i.imgur.com/C8R0E0y.jpg', desc:'Чертова фрики фотка' },
+    { date:'2025-09-04', src:'https://i.imgur.com/rCNh7wn.jpg', desc:'ТЫ ТАКАЯ КРАСИВАЯ' },
+    { date:'2025-08-09', src:'https://i.imgur.com/B7jJY2u.jpg', desc:'Я помню как впервые за долгое время мы встретились.. Я был так счастлив опять быть рядом с тобой' },
+    { date:'2025-09-11', src:'https://i.imgur.com/rFq4xZl.jpg', desc:'Твой день рождения. Было очень весело' },
+    { date:'2025-08-18', src:'https://i.imgur.com/2fTUYeQ.jpg', desc:'Первая поездка на природу вместе' },
+    { date:'2025-07-06', src:'https://i.imgur.com/2dt7tLu.jpg', desc:'Первый раз когда ты пришла ко мне домой и мы поцеловались. Если честно я не мог оторвать от тебя взгляд' },
+    { date:'2025-06-09', src:'https://i.imgur.com/VhINitA.jpg', desc:'Мое день рождение... Я БЫЛ ПИЗДЕЦ РАД ЧТО Я С ТОБОЙ ЕГО ОТМЕЧАЮ ' },
+    { date:'2025-05-28', src:'https://i.imgur.com/sPZ7W7g.jpg', desc:'Вроде первый раз когда мы гуляли до ночи' },
+    { date:'2025-05-07', src:'https://i.imgur.com/K4J6G3F.jpg', desc:'Первый раз когда позвала меня гулять в город' },
+    { date:'2025-06-09', src:'https://i.imgur.com/0SvYJKz.jpg', desc:'Няшка моя' },
+    { date:'2025-06-28', src:'https://i.imgur.com/kseW4Y6.jpg', desc:'Наши панкейки' },
+    { date:'2025-08-09', src:'https://i.imgur.com/0wKyCQI.jpg', desc:'Няяя' }
+];
+
+/*
+ * НОВЫЕ ПОЗИЦИИ КОЛЛАЖА — 5 карточек.
+ *
+ * Карточки теперь позиционируются через CSS translate от центра stage
+ * (stage использует flexbox, так что (0,0) — это точно центр).
+ *
+ * Схема расположения (вид сверху):
+ *
+ *   [1]   [0]   [2]
+ *      [3]   [4]
+ *
+ * [0] — ближайшее, в центре чуть выше середины.
+ * [1],[2] — по бокам от него.
+ * [3],[4] — снизу между ними.
+ *
+ * x — горизонтальный сдвиг (+ вправо)
+ * y — вертикальный сдвиг (+ вниз)
+ * r — угол поворота в градусах
+ */
+const COLLAGE = [
+    { r:  1.5, x:   0, y:-135 },  // [0] центр-верх  → ближайшее (выше)
+    { r: -5.5, x:-215, y:-120 },  // [1] лево-верх   (выше и шире)
+    { r:  4.5, x: 215, y:-125 },  // [2] право-верх  (выше и шире)
+    { r: -3.0, x:-105, y: 140 },  // [3] лево-низ
+    { r:  2.5, x: 105, y: 135 },  // [4] право-низ
+];
+
+let currentPhotos = [];
+document.getElementById('searchDate').value = new Date().toISOString().split('T')[0];
+
+/* ── Найти 5 ближайших и показать коллаж ── */
+function findPhotos() {
+    const val = document.getElementById('searchDate').value;
+    if (!val) return;
+
+    const target = new Date(val).getTime();
+    currentPhotos = [...PHOTOS]
+        .map(p => ({ ...p, diff: Math.abs(new Date(p.date).getTime()-target) }))
+        .sort((a,b) => a.diff-b.diff)
+        .slice(0, Math.min(5, PHOTOS.length));
+
+    renderCollage();
+
+    const rCol = document.getElementById('rCol');
+    if (!rCol.classList.contains('open')) rCol.classList.add('open');
+}
+
+/* ── Отрисовать коллаж ── */
+function renderCollage() {
+    const pStage  = document.getElementById('pStage');
+    const pHint   = document.getElementById('pHint');
+    const pDetail = document.getElementById('pDetail');
+
+    pDetail.style.display = 'none';
+    pStage.style.cssText  = '';
+    pHint.style.display   = '';
+
+    const fmtS   = s => new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+    const plurD  = n => n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней';
+    const plurM  = n => n%10===1&&n%100!==11?'воспоминание':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'воспоминания':'воспоминаний';
+
+    pStage.innerHTML = currentPhotos.map((p,i) => {
+        const c   = COLLAGE[i] || COLLAGE[COLLAGE.length-1];
+        const z   = currentPhotos.length - i;
+        const days = Math.round(p.diff/86400000);
+        const dayStr = days===0 ? 'именно этот день' : `${days} ${plurD(days)}`;
+        const nearest = i===0;
+
+        /*
+         * ФИКС ПОЗИЦИОНИРОВАНИЯ:
+         * Раньше: left:50%; top:50%; margin-left:-95px; margin-top:-132px + translate(x,y)
+         * Это создавало конфликт между смещением через margin и через translate,
+         * и тени выходили за предсказуемую зону.
+         *
+         * Теперь: position:absolute; left:50%; top:50%;
+         * transform: translateX(-50%) translateY(-50%) rotate(r) translate(x, y)
+         * — сначала центрируем карточку по её собственному центру,
+         *   затем поворачиваем и сдвигаем на нужную позицию.
+         */
+        const transform = `translateX(-50%) translateY(-50%) rotate(${c.r}deg) translate(${c.x}px,${c.y}px)`;
+        const hoverTransform = `translateX(-50%) translateY(calc(-50% - 16px)) rotate(${c.r * 0.25}deg) translate(${c.x}px,${c.y}px) scale(1.07)`;
+
+        return `<div class="p-card${nearest?' is-nearest':''}"
+             style="left:50%;top:50%;transform:${transform};z-index:${z}"
+             data-base-transform="${transform}"
+             data-hover-transform="${hoverTransform}"
+             data-z="${z}"
+             onclick="openPolaroid(${i})"
+             onmouseenter="liftCard(this)"
+             onmouseleave="dropCard(this)">
+            <img class="p-photo" src="${p.src}" alt="" onerror="this.style.opacity='.15'"/>
+            ${nearest ? '<div class="p-nearest-badge">ближайшее</div>' : ''}
+            <div class="p-meta">
+                <div class="p-meta-date">${fmtS(p.date)}</div>
+                <div class="p-meta-days">${dayStr}</div>
+            </div>
+        </div>`;
+    }).join('');
+
+    pHint.textContent = `${currentPhotos.length} ${plurM(currentPhotos.length)} · нажми на карточку ✦`;
+}
+
+/* ── Hover — используем data-атрибуты с готовыми transform-строками ── */
+function liftCard(el) {
+    el.style.transform = el.dataset.hoverTransform;
+    el.style.zIndex = '20';
+}
+function dropCard(el) {
+    el.style.transform = el.dataset.baseTransform;
+    el.style.zIndex = el.dataset.z;
+}
+
+/* ── Открыть поляроид ── */
+function openPolaroid(idx) {
+    const p       = currentPhotos[idx];
+    const pStage  = document.getElementById('pStage');
+    const pHint   = document.getElementById('pHint');
+    const pDetail = document.getElementById('pDetail');
+
+    const days  = Math.round(p.diff/86400000);
+    const plurD = n=>n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней';
+    const fmtF  = s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    const badge = days===0?'Именно этот день':`${days} ${plurD(days)} от выбранной даты`;
+
+    pStage.style.transition='opacity .28s ease,transform .28s ease';
+    pStage.style.opacity='0'; pStage.style.transform='scale(.93) translateX(-14px)';
+    pHint.style.transition='opacity .2s ease'; pHint.style.opacity='0';
+
+    setTimeout(()=>{
+        pStage.style.display='none'; pHint.style.display='none';
+        pDetail.innerHTML=`
+            <button class="p-back" onclick="backToCollage()">Все воспоминания</button>
+            <div class="p-big" id="pBig">
+                <img class="p-big-photo" id="pBigPhoto" src="${p.src}" alt="" onerror="this.style.opacity='.15'"/>
+                <div class="p-big-bottom">
+                    <div class="p-big-date">${fmtF(p.date)}</div>
+                    <div class="p-big-desc">${p.desc}</div>
+                </div>
+            </div>
+            <div class="p-detail-meta"><div class="p-detail-dot"></div>${badge}</div>`;
+
+        /*
+         * После загрузки фото — считаем его пропорции и выставляем
+         * точный размер без letterbox-полей.
+         *
+         * Логика:
+         *  - контейнер (.r-col-inner) даёт нам maxW
+         *  - лимит по высоте: 70vh
+         *  - если фото вертикальное — ограничиваем по высоте, ширина сжимается
+         *  - если горизонтальное — ограничиваем по ширине, высота подстраивается
+         *  - img получает ровно W×H без object-fit, без пустых зон
+         */
+        const bigImg = document.getElementById('pBigPhoto');
+        const bigEl  = document.getElementById('pBig');
+        const fitPhoto = () => {
+            const nw = bigImg.naturalWidth, nh = bigImg.naturalHeight;
+            if (!nw || !nh) return;
+            const padding = 22; // 11px с каждой стороны
+            const maxW = (pDetail.clientWidth || document.getElementById('rCol').clientWidth || 560) - padding;
+            const maxH = Math.round(window.innerHeight * 0.68);
+            let w = nw, h = nh;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            if (h > maxH) { w = Math.round(w * maxH / h); h = maxH; }
+            bigImg.style.width  = w + 'px';
+            bigImg.style.height = h + 'px';
+        };
+        if (bigImg.complete && bigImg.naturalWidth) fitPhoto();
+        else bigImg.addEventListener('load', fitPhoto);
+
+        pDetail.style.display=''; pDetail.classList.add('visible');
+        pDetail.style.opacity='0'; pDetail.style.transform='translateX(16px) scale(.97)';
+        requestAnimationFrame(()=>setTimeout(()=>{
+            pDetail.style.transition='opacity .42s ease,transform .48s cubic-bezier(.16,1,.3,1)';
+            pDetail.style.opacity='1'; pDetail.style.transform='translateX(0) scale(1)';
+        },20));
+    },290);
+}
+
+/* ── Назад к коллажу ── */
+function backToCollage() {
+    const pStage  = document.getElementById('pStage');
+    const pHint   = document.getElementById('pHint');
+    const pDetail = document.getElementById('pDetail');
+    pDetail.style.transition='opacity .22s ease,transform .22s ease';
+    pDetail.style.opacity='0'; pDetail.style.transform='translateX(14px) scale(.97)';
+    setTimeout(()=>{
+        pDetail.style.display='none'; pDetail.classList.remove('visible');
+        pStage.style.cssText='opacity:0;transform:scale(.93) translateX(-14px);';
+        pHint.style.cssText='opacity:0;';
+        pStage.style.display=''; pHint.style.display='';
+        requestAnimationFrame(()=>setTimeout(()=>{
+            pStage.style.transition='opacity .35s ease,transform .38s cubic-bezier(.16,1,.3,1)';
+            pStage.style.opacity='1'; pStage.style.transform='scale(1) translateX(0)';
+            pHint.style.transition='opacity .3s ease .15s'; pHint.style.opacity='1';
+        },20));
+    },230);
+}
+</script>
+</body>
+</html>
